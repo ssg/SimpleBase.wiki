@@ -2,9 +2,11 @@ Welcome to the SimpleBase wiki!
 
 See [full API documentation](docs/index.md) for details. 
 
+# Basic encoding/decoding
+
 Here are a few simple usage scenarios:
 
-### Base32
+## Base32
 
 Encode a byte array:
 
@@ -25,7 +27,7 @@ string myText = ...
 byte[] result = Base32.Crockford.Decode(myText);
 ```
 
-### Base58
+## Base58
 
 Encode a byte array:
 
@@ -78,7 +80,7 @@ if (Base58.Bitcoin.TryDecodeCb58(address, buffer, out int bytesWritten));
 buffer = buffer[..bytesWritten]; // use only the written portion of the buffer
 ```
 
-### Base85
+## Base85
 
 Encode a byte array to Ascii85 string:
 
@@ -98,7 +100,7 @@ byte[] result = Base85.Ascii85.Decode(encodedString);
 Both "zero" and "space" shortcuts are supported for Ascii85. Z85 is still 
 vanilla.
 
-### Base16
+## Base16
 
 Encode a byte array to hex string:
 
@@ -116,7 +118,7 @@ string text = ...
 byte[] result = Base16.Decode(text); // decodes both upper and lowercase
 ```
 
-### Stream Mode
+# Stream Mode
 
 Most encoding classes also support a stream mode that can work on streams, be 
 it a network connection, a file or whatever you want. They are ideal for 
@@ -146,7 +148,7 @@ using (var reader = new TextReader(input)) // specify encoding here
 }
 ```
 
-### Asynchronous Stream Mode
+# Asynchronous Stream Mode
 You can also encode/decode streams in asynchronous fashion:
 
 ```csharp
@@ -169,7 +171,7 @@ using (var reader = new TextReader(input)) // specify encoding here
 }
 ```
 
-### TryEncode/TryDecode
+# TryEncode/TryDecode
 If you want to use an existing pre-allocated buffer to encode or decode without 
 causing a GC allocation every time, you can make use of TryEncode/TryDecode 
 methods which receive input, output buffers as parameters. 
@@ -200,7 +202,7 @@ if (Base58.Bitcoin.TryDecode(input, output, out int bytesWritten))
 }
 ```
 
-### Multibase encoding/decoding
+# Multibase
 In order to encode a Multibase string just specify the encoding
 you want to use:
 
